@@ -1,0 +1,23 @@
+
+# Python virtual environments
+.venv/
+.venv_tf218/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Large training dataset
+dataset/dataset/plantvillage dataset/
+dataset/archive.zip
+
+# Uploaded user images
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Temporary files
+.idea/
+*.log
+.DS_Store

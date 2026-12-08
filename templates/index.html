@@ -1,0 +1,1008 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlantCare AI | Smart Plant Healthcare</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f8f4;
+            color: #23352a;
+        }
+
+        :root {
+            --green: #176b45;
+            --dark: #193c29;
+            --light: #e5f3e7;
+            --muted: #718078;
+            --white: #ffffff;
+        }
+
+        /* NAVBAR */
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,.04);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        .logo span {
+            color: #9abf67;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #52665a;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: var(--green);
+        }
+
+        /* HERO */
+
+        .hero {
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 65px 25px;
+            border-radius: 25px;
+            text-align: center;
+            background:
+                linear-gradient(135deg, #e4f3e5, #f8fcf7);
+        }
+
+        .tag {
+            display: inline-block;
+            background: #d9eddd;
+            color: var(--green);
+            padding: 9px 18px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 43px;
+            line-height: 1.3;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #29945a;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            margin-top: 28px;
+            background: var(--green);
+            color: white;
+            text-decoration: none;
+            padding: 16px 35px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .hero-btn:hover {
+            background: var(--dark);
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .section-heading {
+            font-size: 27px;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        /* FEATURES */
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 5px 20px rgba(40,80,50,.04);
+            transition: .3s;
+            border: 1px solid #edf2ec;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(40,80,50,.09);
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* SCANNER */
+
+        .upload-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 8px 35px rgba(40,80,50,.07);
+        }
+
+        .upload-area {
+            display: block;
+            border: 2px dashed #b5d5bb;
+            background: #f8fcf8;
+            border-radius: 16px;
+            padding: 45px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .upload-area:hover,
+        .upload-area.dragover {
+            border-color: var(--green);
+            background: #f0f8f1;
+        }
+
+        .upload-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .upload-area h3 {
+            color: #315c3d;
+            margin-bottom: 10px;
+        }
+
+        .upload-area p {
+            color: #87958b;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .browse-btn {
+            display: inline-block;
+            background: #e4f2e6;
+            color: var(--green);
+            padding: 11px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        #previewContainer {
+            display: none;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        #imagePreview {
+            max-width: 100%;
+            width: 280px;
+            max-height: 280px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        #fileName {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .analyze-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            margin-top: 25px;
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .analyze-btn:hover {
+            background: var(--dark);
+        }
+
+        .analyze-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        /* RESULTS */
+
+        #resultSection {
+            margin-top: 30px;
+            background: #f5faf5;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #dcebdd;
+        }
+
+        #resultSection h2 {
+            color: var(--green);
+            margin-bottom: 18px;
+        }
+
+        .result-image {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .result-image img {
+            width: 230px;
+            max-width: 100%;
+            border-radius: 12px;
+        }
+
+        .result-item {
+            background: white;
+            padding: 15px;
+            border-radius: 9px;
+            margin: 10px 0;
+            line-height: 1.7;
+        }
+
+        .result-item strong {
+            color: #315c3d;
+        }
+
+        .confidence {
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        .health-status {
+            display: inline-block;
+            background: #e2f4e6;
+            color: #176b45;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .treatment {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            line-height: 1.8;
+        }
+
+        .treatment h3 {
+            color: var(--green);
+            margin-bottom: 10px;
+        }
+
+        .error-message {
+            background: #fff0ed;
+            color: #a83225;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        /* CARE GUIDE */
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .guide-card {
+            background: white;
+            padding: 23px;
+            border-radius: 14px;
+            border: 1px solid #edf2ec;
+        }
+
+        .guide-card h3 {
+            color: var(--green);
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        .guide-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* PROCESS */
+
+        .process {
+            background: #e9f3e9;
+            border-radius: 18px;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 22px;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step strong {
+            display: block;
+            color: var(--green);
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .step span {
+            font-size: 13px;
+            color: #617467;
+        }
+
+        /* ABOUT */
+
+        .about {
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            color: var(--muted);
+            line-height: 1.9;
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 750px) {
+
+            header {
+                padding: 15px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            nav {
+                gap: 13px;
+                flex-wrap: wrap;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+
+            .hero {
+                margin: 15px;
+                padding: 45px 18px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .upload-card {
+                padding: 22px;
+            }
+
+            .guide-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-steps {
+                grid-template-columns: repeat(2, 1fr);
+                row-gap: 25px;
+            }
+        }
+
+        @media(max-width: 400px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+    <div class="logo">🌿 PlantCare<span>AI</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#scanner">AI Scanner</a>
+        <a href="#guide">Plant Care</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="tag">🌱 AI POWERED PLANT HEALTHCARE</div>
+
+    <h1>
+        Every Leaf Has a <span>Story.</span><br>
+        Let AI Read It.
+    </h1>
+
+    <p>
+        Identify supported crops, detect possible plant diseases,
+        and discover helpful plant care recommendations.
+    </p>
+
+    <a href="#scanner" class="hero-btn">⌗ SCAN A LEAF</a>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<div class="container" id="features">
+
+    <h2 class="section-heading">Explore Our Features</h2>
+
+    <p class="section-description">
+        Discover smart tools to understand and care for your plants.
+    </p>
+
+    <div class="features-grid">
+
+        <a href="#scanner" class="feature-card">
+            <div class="feature-icon">⌗</div>
+            <h3>AI Scanner</h3>
+            <p>Upload a plant leaf image and analyze it using artificial intelligence.</p>
+        </a>
+
+        <a href="#scanner" class="feature-card">
+            <div class="feature-icon">🌱</div>
+            <h3>Plant Identification</h3>
+            <p>Identify the supported crop category from your model's prediction.</p>
+        </a>
+
+        <a href="#scanner" class="feature-card">
+            <div class="feature-icon">🔬</div>
+            <h3>Disease Detection</h3>
+            <p>Check for possible diseases represented in the trained model.</p>
+        </a>
+
+        <a href="#scanner" class="feature-card">
+            <div class="feature-icon">💚</div>
+            <h3>Plant Health</h3>
+            <p>View whether the model predicts a healthy or potentially diseased leaf.</p>
+        </a>
+
+        <a href="#scanner" class="feature-card">
+            <div class="feature-icon">🍃</div>
+            <h3>Home Remedies</h3>
+            <p>Explore preliminary care and disease-management recommendations.</p>
+        </a>
+
+        <a href="#guide" class="feature-card">
+            <div class="feature-icon">📖</div>
+            <h3>Plant Care Guide</h3>
+            <p>Learn about watering, sunlight, soil, and plant maintenance.</p>
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- AI SCANNER -->
+
+<div class="container" id="scanner">
+
+    <div class="upload-card">
+
+        <div class="tag">AI LEAF ANALYSIS</div>
+
+        <h2 class="section-heading">Analyze Your Plant</h2>
+
+        <p class="section-description">
+            Upload a clear picture of a plant leaf.
+            FloraScan AI will analyze the image using its trained
+            deep learning model.
+        </p>
+
+        <form id="uploadForm"
+              action="{{ url_for('predict') }}"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <label for="fileInput" class="upload-area" id="dropArea">
+
+                <div class="upload-icon">📸</div>
+
+                <h3>Upload Your Plant Image</h3>
+
+                <p>Drag and drop your image or browse your device.</p>
+
+                <span class="browse-btn">Choose Image</span>
+
+            </label>
+
+            <input
+                type="file"
+                id="fileInput"
+                name="file"
+                accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                required
+            >
+
+            <div id="previewContainer">
+
+                <img id="imagePreview"
+                     src=""
+                     alt="Plant image preview">
+
+                <p id="fileName"></p>
+
+            </div>
+
+            <button type="submit"
+                    class="analyze-btn"
+                    id="analyzeBtn">
+
+                🔍 Analyze Plant
+
+            </button>
+
+        </form>
+
+
+        <!-- RESULTS -->
+
+        {% if prediction %}
+
+        <div id="resultSection">
+
+            <h2>🌿 Plant Analysis Results</h2>
+
+            <div class="result-image">
+                <img src="{{ image_url }}" alt="Analyzed plant">
+            </div>
+
+            <div class="result-item">
+                <strong>Plant Category:</strong>
+                {{ prediction.split(' - ')[0] }}
+            </div>
+
+            <div class="result-item">
+                <strong>Detected Condition:</strong>
+                {{ prediction }}
+            </div>
+
+            <div class="result-item">
+                <strong>Model Confidence:</strong>
+                <span class="confidence">{{ confidence }}%</span>
+            </div>
+
+            <div class="result-item">
+                <strong>Plant Health Assessment:</strong><br><br>
+
+                {% if 'healthy' in prediction.lower() %}
+
+                    <span class="health-status">
+                        ✓ Model predicts healthy
+                    </span>
+
+                {% else %}
+
+                    <span class="health-status"
+                          style="background:#fff0e5;color:#a65b19;">
+                        ⚠ Possible disease detected
+                    </span>
+
+                {% endif %}
+            </div>
+
+            <div class="treatment">
+
+                <h3>🍃 Recommended Care / Treatment</h3>
+
+                <p>{{ remedy }}</p>
+
+            </div>
+
+            <p style="font-size:12px; color:#718078; margin-top:15px; line-height:1.7;">
+    PlantCare AI provides preliminary plant health assessments based on
+    image analysis. Results may vary depending on image quality and
+    model accuracy. For reliable diagnosis and appropriate treatment,
+    consult a qualified agricultural specialist.
+</p>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- ERROR -->
+
+        {% if error %}
+
+        <div class="error-message">
+            ⚠️ {{ error }}
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- PLANT CARE GUIDE -->
+
+<div class="container" id="guide">
+
+    <div class="tag">PLANT CARE KNOWLEDGE</div>
+
+    <h2 class="section-heading">Your Plant Care Guide</h2>
+
+    <p class="section-description">
+        Basic practices that help maintain healthy plant growth.
+        Requirements vary by plant species and growing conditions.
+    </p>
+
+    <div class="guide-grid">
+
+        <div class="guide-card">
+            <h3>💧 Watering</h3>
+            <p>
+                Check soil moisture before watering.
+                Avoid waterlogging and adjust watering according
+                to the plant species and weather.
+            </p>
+        </div>
+
+        <div class="guide-card">
+            <h3>☀️ Sunlight</h3>
+            <p>
+                Provide suitable sunlight according to the
+                plant's requirements. Avoid sudden exposure
+                to intense sunlight.
+            </p>
+        </div>
+
+        <div class="guide-card">
+            <h3>🌱 Soil Health</h3>
+            <p>
+                Use suitable, well-draining soil.
+                Maintain appropriate soil nutrients and
+                avoid excessive fertilizer.
+            </p>
+        </div>
+
+        <div class="guide-card">
+            <h3>🍃 Disease Prevention</h3>
+            <p>
+                Inspect leaves regularly, maintain airflow,
+                remove infected plant material when appropriate,
+                and keep gardening tools clean.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- HOW IT WORKS -->
+
+<div class="container">
+
+    <div class="process">
+
+        <h2 class="section-heading">How Plant Care AI Works</h2>
+
+        <div class="process-steps">
+
+            <div class="step">
+                <strong>01</strong>
+                <span>📸 Upload Image</span>
+            </div>
+
+            <div class="step">
+                <strong>02</strong>
+                <span>🤖 AI Analysis</span>
+            </div>
+
+            <div class="step">
+                <strong>03</strong>
+                <span>🔬 Detect Condition</span>
+            </div>
+
+            <div class="step">
+                <strong>04</strong>
+                <span>🍃 Plant Care</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="tag">ABOUT PlantCare AI</div>
+
+    <h2 class="section-heading">
+        Smart Technology for Healthy Plants
+    </h2>
+
+    <p>
+        PlantCare AI is a deep-learning-based plant health
+        assistance project. It uses image recognition to
+        identify supported plant disease categories and
+        provide preliminary care recommendations.
+        Our goal is to make AI technology useful for
+        students, gardeners, and agricultural communities.
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>🌿 PlantCare AI</h3>
+
+    <p>Smart Plant Health Assistant</p>
+
+    <p>
+        BAKHTAWAR CADET COLLEGE FOR GIRLS
+        · SHAHEED BENAZIRABAD
+    </p>
+
+    <p style="margin-top:10px;">
+        © 2026 PlantCare AI | Developed with Artificial Intelligence
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    const fileInput = document.getElementById("fileInput");
+    const previewContainer = document.getElementById("previewContainer");
+    const imagePreview = document.getElementById("imagePreview");
+    const fileName = document.getElementById("fileName");
+    const uploadForm = document.getElementById("uploadForm");
+    const analyzeBtn = document.getElementById("analyzeBtn");
+    const dropArea = document.getElementById("dropArea");
+
+    let currentImageURL = null;
+
+    // Validate and preview image
+
+    function showPreview(file) {
+
+        if (!file) return;
+
+        const allowedTypes = ["image/jpeg", "image/png"];
+
+        if (!allowedTypes.includes(file.type)) {
+
+            alert("Please select a JPG, JPEG or PNG image.");
+            fileInput.value = "";
+            previewContainer.style.display = "none";
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+
+            alert("Image size must be less than 10 MB.");
+            fileInput.value = "";
+            previewContainer.style.display = "none";
+            return;
+        }
+
+        if (currentImageURL) {
+            URL.revokeObjectURL(currentImageURL);
+        }
+
+        currentImageURL = URL.createObjectURL(file);
+
+        imagePreview.src = currentImageURL;
+        fileName.textContent = "Selected image: " + file.name;
+
+        previewContainer.style.display = "block";
+    }
+
+    // Browse image
+
+    fileInput.addEventListener("change", function() {
+        showPreview(this.files[0]);
+    });
+
+    // Drag over
+
+    dropArea.addEventListener("dragover", function(event) {
+
+        event.preventDefault();
+        dropArea.classList.add("dragover");
+
+    });
+
+    dropArea.addEventListener("dragleave", function() {
+
+        dropArea.classList.remove("dragover");
+
+    });
+
+    // Drop image
+
+    dropArea.addEventListener("drop", function(event) {
+
+        event.preventDefault();
+
+        dropArea.classList.remove("dragover");
+
+        const files = event.dataTransfer.files;
+
+        if (files.length > 0) {
+
+            const transfer = new DataTransfer();
+
+            transfer.items.add(files[0]);
+
+            fileInput.files = transfer.files;
+
+            showPreview(files[0]);
+        }
+
+    });
+
+    // Submit form
+
+    uploadForm.addEventListener("submit", function(event) {
+
+        if (!fileInput.files.length) {
+
+            event.preventDefault();
+            alert("Please upload a plant image first.");
+            return;
+        }
+
+        const file = fileInput.files[0];
+
+        if (
+            !["image/jpeg", "image/png"].includes(file.type) ||
+            file.size > 10 * 1024 * 1024
+        ) {
+
+            event.preventDefault();
+            alert("Please select a valid image under 10 MB.");
+            return;
+        }
+
+        analyzeBtn.disabled = true;
+        analyzeBtn.textContent = "⏳ Analyzing Your Plant...";
+
+    });
+
+    // Restore button after page navigation
+
+    window.addEventListener("pageshow", function() {
+
+        analyzeBtn.disabled = false;
+        analyzeBtn.textContent = "🔍 Analyze Plant";
+
+    });
+
+</script>
+
+</body>
+</html>
