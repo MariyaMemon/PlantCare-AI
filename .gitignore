@@ -1,23 +1,33 @@
 
-# Python virtual environments
+# Dataset
+dataset/
+PlantVillage/
+*.zip
+
+# Python environments
+venv/
 .venv/
 .venv_tf218/
-venv/
-env/
+
+# PyCharm settings
+.idea/
 
 # Python cache
 __pycache__/
 *.pyc
 
-# Large training dataset
-dataset/dataset/plantvillage dataset/
-dataset/archive.zip
+# Model files
+*.h5
+*.keras
 
 # Uploaded user images
 static/uploads/*
+
+# Keep uploads folder
 !static/uploads/.gitkeep
 
-# Temporary files
-.idea/
+# Environment variables
+.env
+
+# Logs
 *.log
-.DS_Store
